@@ -1,0 +1,501 @@
+{
+  "name": "novelreadmanhwa",
+  "nodes": [
+    {
+      "parameters": {
+        "dataPropertyName": "=data",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "href",
+              "cssSelector": ".wp-manga-chapter a",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d100b4a9-3877-480b-9b0c-39a03da350c5",
+      "name": "Extract Chapter Hrefs1",
+      "type": "n8n-nodes-base.htmlExtract",
+      "typeVersion": 1,
+      "position": [
+        -5280,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "extractionValues": {
+          "values": [
+            {
+              "key": "content",
+              "cssSelector": ".reading-content"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7ab86aa9-24cc-4a7a-aa95-63ca5b16c16e",
+      "name": "Extract Chapter Text1",
+      "type": "n8n-nodes-base.htmlExtract",
+      "typeVersion": 1,
+      "position": [
+        -3088,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  json: {\n    chapterText: $json.content.replace(/\\n+/g, ' ').replace(/\\s+/g, ' ').trim()\n  }\n}];\n"
+      },
+      "id": "9a6a7a63-e782-451f-8241-94abf6ad3c4f",
+      "name": "Clean Text1",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -2896,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://noveltranslationai.com/novel/mount-hua-sects-genius-phantom-swordsman/ajax/chapters/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "*/*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "content-length",
+              "value": "0"
+            },
+            {
+              "name": "origin",
+              "value": "https://noveltranslationai.com"
+            },
+            {
+              "name": "priority",
+              "value": "u=1, i"
+            },
+            {
+              "name": "referer",
+              "value": "https://noveltranslationai.com/novel/mount-hua-sects-genius-phantom-swordsman/"
+            },
+            {
+              "name": "sec-ch-ua",
+              "value": "\"Not)A;Brand\";v=\"8\", \"Chromium\";v=\"138\", \"Google Chrome\";v=\"138\""
+            },
+            {
+              "name": "sec-ch-ua-mobile",
+              "value": "?0"
+            },
+            {
+              "name": "sec-ch-ua-platform",
+              "value": "\"Windows\""
+            },
+            {
+              "name": "sec-fetch-dest",
+              "value": "empty"
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": "cors"
+            },
+            {
+              "name": "sec-fetch-site",
+              "value": "same-origin"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "x-requested-with",
+              "value": "XMLHttpRequest"
+            },
+            {
+              "name": "cookie",
+              "value": "_lscache_vary=a57ab1e928b3d68c686592021db6433c;wpmanga-reading-history=W3siaWQiOjM4NjksImMiOiIzODMyIiwicCI6MSwiaSI6IiIsInQiOjE3NTUwMDEzMTJ9XQ%3D%3D;"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "madara_load_chapters"
+            },
+            {
+              "name": "page",
+              "value": "1"
+            },
+            {
+              "name": "postID",
+              "value": "35"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -5552,
+        112
+      ],
+      "id": "30563b3d-bf62-4a77-b731-fba347165256",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "={{$json.link}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "*/*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "referer",
+              "value": "https://noveltranslationai.com/novel/mount-hua-sects-genius-phantom-swordsman/"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "_lscache_vary=a57ab1e928b3d68c686592021db6433c;wpmanga-reading-history=W3siaWQiOjM4NjksImMiOiIzODMyIiwicCI6MSwiaSI6IiIsInQiOjE3NTUwMDEzMTJ9XQ%3D%3D;"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3456,
+        112
+      ],
+      "id": "a580970c-8acf-4d5d-8a4e-608f7c2af7c6",
+      "name": "Get Chapter new1"
+    },
+    {
+      "parameters": {
+        "functionCode": "const links = items[0].json.href.reverse(); // reverse so ch 1 → ch 200 order\n\nreturn links.map(link => ({ json: { link } }));"
+      },
+      "id": "32ad4cd5-db56-4e22-9084-fa2aa915c9aa",
+      "name": "Reverse all1",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -4896,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro-latest:generateContent?key=AIzaSyAzh-QHG7D-EE2sSu3CL45P80Cuqy5n9XE",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Summarize the following chapter in a detailed way...chronological order300+ words), chronological order, including characters, events, conflicts, and foreshadowing:... {{$json.chapterText}}\"\n        }\n      ]\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2688,
+        112
+      ],
+      "id": "1d0e32a9-c970-4e29-a2ed-7076c3e8dbb6",
+      "name": "Gemini Summarize1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4480,
+        112
+      ],
+      "id": "f77b7387-c8b9-4c6d-90c9-afaead8601d9",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gemini response se safe tarike se summary nikalna\nconst summaryText = $json.candidates?.[0]?.content?.parts?.[0]?.text || \"Summary missing\";\n\n// Chapter number nikalna\nlet chapterNum = \"\";\ntry {\n  const match = $json.link.match(/chapter-(\\d+)/);\n  chapterNum = match ? `Chapter ${match[1]}` : \"Chapter\";\n} catch (e) {\n  chapterNum = \"Chapter\";\n}\n\nreturn [{\n  json: {\n    chapterTitle: chapterNum,\n    summary: summaryText\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2480,
+        112
+      ],
+      "id": "3b3b35ff-1561-4c47-acfe-95159d38c7ff",
+      "name": "processed gemini into summary var"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -3952,
+        128
+      ],
+      "id": "05f71ea1-4061-4c53-8aee-a60f73da095e",
+      "name": "Wait",
+      "webhookId": "f93ba263-2807-4d89-b897-487ba02917c0"
+    },
+    {
+      "parameters": {
+        "command": "=cat <<EOF > mount-hua-summary.html\n{{$json.html}}\nEOF"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -3840,
+        -80
+      ],
+      "id": "bd758bfe-ee6e-437a-a06f-49d70286fa3b",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {},
+      "id": "948bc3d5-b300-4755-8c5d-d1f293066416",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -5808,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Get the summary and title from the previous node\nconst summary = $json.summary;\nconst chapterTitle = $json.chapterTitle;\n\n// Return a clean object with just the data for this one chapter\nreturn [{\n  json: {\n    chapterTitle: chapterTitle,\n    summary: summary\n  }\n}];"
+      },
+      "id": "24db9a0e-aec5-4fbc-995d-3bbebf7aac45",
+      "name": "Format single summary",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -2032,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node receives an array of ALL the summary objects from the loop\nconst allSummaries = $input.all();\n\nlet finalHTML = \"<html><body><h1>Mount Hua Sect’s Genius Phantom Swordsman – Summaries</h1>\";\n\n// Loop through each summary object and build the HTML string\nfor (const item of allSummaries) {\n  const chapterTitle = item.json.chapterTitle;\n  const summary = item.json.summary;\n  finalHTML += `\\n<h2>${chapterTitle}</h2>\\n<p>${summary}</p>`;\n}\n\nfinalHTML += \"</body></html>\";\n\n// Return the single, complete HTML page\nreturn [{ json: { html: finalHTML } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4272,
+        16
+      ],
+      "id": "d704f106-9147-47cb-887d-25924618eb56",
+      "name": "Build Final HTML"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Extract Chapter Hrefs1": {
+      "main": [
+        [
+          {
+            "node": "Reverse all1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Chapter Text1": {
+      "main": [
+        [
+          {
+            "node": "Clean Text1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Text1": {
+      "main": [
+        [
+          {
+            "node": "Gemini Summarize1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Extract Chapter Hrefs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Chapter new1": {
+      "main": [
+        [
+          {
+            "node": "Extract Chapter Text1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reverse all1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Summarize1": {
+      "main": [
+        [
+          {
+            "node": "processed gemini into summary var",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Build Final HTML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "processed gemini into summary var": {
+      "main": [
+        [
+          {
+            "node": "Format single summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Chapter new1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Final HTML": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format single summary": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4c1c861f-c6c1-4552-a0f1-6bc431c6e1c0",
+  "meta": {
+    "instanceId": "56ce9438890dac3e6f24d221e724c3e0a36dc04d9443b10b5e8ad67eafde2a42"
+  },
+  "id": "jJ1KH2wUiADYKKbl",
+  "tags": []
+}
